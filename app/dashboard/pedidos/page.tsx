@@ -66,7 +66,7 @@ export default function PedidosPage() {
       statusOptions.find((s) => s.value === status) || {
         value: status,
         label: status,
-        color: "bg-slate-100 text-slate-700 ring-slate-500/20",
+        color: "bg-neutral-100 text-neutral-700 ring-neutral-500/20",
         icon: Clock,
       }
     );
@@ -75,20 +75,20 @@ export default function PedidosPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-slate-900">Pedidos</h1>
-        <p className="text-sm text-slate-500 mt-1">Gestiona los pedidos de tu tienda</p>
+        <h1 className="text-2xl font-semibold text-neutral-900">Pedidos</h1>
+        <p className="text-sm text-neutral-500 mt-1">Gestiona los pedidos de tu tienda</p>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
+      <div className="bg-white rounded-xl border border-neutral-200 shadow-sm">
         {isLoading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+            <Loader2 className="h-8 w-8 animate-spin text-neutral-400" />
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="text-left text-xs font-medium uppercase tracking-wide text-slate-500 bg-slate-50 border-b border-slate-200">
+                <tr className="text-left text-xs font-medium uppercase tracking-wide text-neutral-500 bg-neutral-50 border-b border-neutral-200">
                   <th className="px-6 py-3">Pedido</th>
                   <th className="px-6 py-3">Cliente</th>
                   <th className="px-6 py-3">Email</th>
@@ -97,14 +97,14 @@ export default function PedidosPage() {
                   <th className="px-6 py-3 text-right">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-neutral-100">
                 {orders.length === 0 ? (
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-6 py-10 text-center text-sm text-slate-500"
+                      className="px-6 py-10 text-center text-sm text-neutral-500"
                     >
-                      <ShoppingCart className="h-8 w-8 mx-auto mb-2 text-slate-300" />
+                      <ShoppingCart className="h-8 w-8 mx-auto mb-2 text-neutral-300" />
                       No hay pedidos aún
                     </td>
                   </tr>
@@ -115,17 +115,17 @@ export default function PedidosPage() {
                     const StatusIcon = statusConfig.icon;
 
                     return (
-                      <tr key={order.id} className="hover:bg-slate-50 transition-colors">
-                        <td className="px-6 py-4 text-sm font-medium text-slate-900">
+                      <tr key={order.id} className="hover:bg-neutral-50 transition-colors">
+                        <td className="px-6 py-4 text-sm font-medium text-neutral-900">
                           #{attrs.orderNumber || order.id}
                         </td>
-                        <td className="px-6 py-4 text-sm text-slate-600">
+                        <td className="px-6 py-4 text-sm text-neutral-600">
                           {attrs.customerName || "N/A"}
                         </td>
-                        <td className="px-6 py-4 text-sm text-slate-600">
+                        <td className="px-6 py-4 text-sm text-neutral-600">
                           {attrs.customerEmail || "N/A"}
                         </td>
-                        <td className="px-6 py-4 text-sm text-slate-600">
+                        <td className="px-6 py-4 text-sm text-neutral-600">
                           {attrs.createdAt
                             ? new Date(attrs.createdAt).toLocaleDateString(
                                 "es-CO"
@@ -148,7 +148,7 @@ export default function PedidosPage() {
                             </button>
 
                             {openMenu === order.documentId && (
-                              <div className="absolute top-full left-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg z-10 min-w-[150px] py-1">
+                              <div className="absolute top-full left-0 mt-1 bg-white border border-neutral-200 rounded-lg shadow-lg z-10 min-w-[150px] py-1">
                                 {statusOptions.map((option) => {
                                   const OptionIcon = option.icon;
                                   return (
@@ -160,7 +160,7 @@ export default function PedidosPage() {
                                           option.value
                                         )
                                       }
-                                      className="flex items-center gap-2 w-full px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                                      className="flex items-center gap-2 w-full px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900"
                                     >
                                       <OptionIcon className="h-3 w-3" />
                                       {option.label}
@@ -171,7 +171,7 @@ export default function PedidosPage() {
                             )}
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-sm font-medium text-slate-900 text-right">
+                        <td className="px-6 py-4 text-sm font-medium text-neutral-900 text-right">
                           ${(attrs.total || 0).toLocaleString("es-CO")}
                         </td>
                       </tr>

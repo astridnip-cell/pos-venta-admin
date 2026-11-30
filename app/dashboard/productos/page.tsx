@@ -125,12 +125,12 @@ export default function ProductosPage() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Productos</h1>
-          <p className="text-sm text-slate-500 mt-1">Gestiona el inventario de tu tienda</p>
+          <h1 className="text-2xl font-semibold text-neutral-900">Productos</h1>
+          <p className="text-sm text-neutral-500 mt-1">Gestiona el inventario de tu tienda</p>
         </div>
         <button
           onClick={openCreate}
-          className="flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm hover:bg-slate-800 transition-colors"
+          className="flex items-center gap-2 bg-neutral-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm hover:bg-neutral-800 transition-colors"
         >
           <Plus className="h-4 w-4" />
           Nuevo producto
@@ -139,28 +139,28 @@ export default function ProductosPage() {
 
       {/* Buscador */}
       <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
         <input
           type="text"
           placeholder="Buscar productos..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10"
         />
       </div>
 
       {/* Tabla de productos */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+            <Loader2 className="h-8 w-8 animate-spin text-neutral-400" />
           </div>
         ) : (
           <>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="text-left text-xs font-medium uppercase tracking-wide text-slate-500 bg-slate-50 border-b border-slate-200">
+                  <tr className="text-left text-xs font-medium uppercase tracking-wide text-neutral-500 bg-neutral-50 border-b border-neutral-200">
                     <th className="px-6 py-3">Producto</th>
                     <th className="px-6 py-3">Categoría</th>
                     <th className="px-6 py-3">Precio</th>
@@ -168,11 +168,11 @@ export default function ProductosPage() {
                     <th className="px-6 py-3 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-neutral-100">
                   {filteredProducts.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-6 py-10 text-center text-sm text-slate-500">
-                        <Package className="h-8 w-8 mx-auto mb-2 text-slate-300" />
+                      <td colSpan={5} className="px-6 py-10 text-center text-sm text-neutral-500">
+                        <Package className="h-8 w-8 mx-auto mb-2 text-neutral-300" />
                         No hay productos
                       </td>
                     </tr>
@@ -193,10 +193,10 @@ export default function ProductosPage() {
                           : "bg-emerald-50 text-emerald-700 ring-emerald-600/20";
 
                       return (
-                        <tr key={product.id} className="hover:bg-slate-50 transition-colors">
+                        <tr key={product.id} className="hover:bg-neutral-50 transition-colors">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
+                              <div className="w-10 h-10 rounded-md bg-neutral-100 border border-neutral-200 flex items-center justify-center overflow-hidden">
                                 {imageUrl ? (
                                   <img
                                     src={
@@ -208,16 +208,16 @@ export default function ProductosPage() {
                                     className="w-full h-full object-cover"
                                   />
                                 ) : (
-                                  <Package className="h-4 w-4 text-slate-400" />
+                                  <Package className="h-4 w-4 text-neutral-400" />
                                 )}
                               </div>
-                              <span className="text-sm font-medium text-slate-900">
+                              <span className="text-sm font-medium text-neutral-900">
                                 {attrs.name}
                               </span>
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-sm text-slate-600">{category}</td>
-                          <td className="px-6 py-4 text-sm font-medium text-slate-900">
+                          <td className="px-6 py-4 text-sm text-neutral-600">{category}</td>
+                          <td className="px-6 py-4 text-sm font-medium text-neutral-900">
                             ${attrs.price?.toLocaleString("es-CO")}
                           </td>
                           <td className="px-6 py-4">
@@ -233,14 +233,14 @@ export default function ProductosPage() {
                                 onClick={() => openEdit(product)}
                                 disabled={isEditingLoading}
                                 title="Editar producto"
-                                className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors disabled:opacity-40"
+                                className="p-2 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 rounded-md transition-colors disabled:opacity-40"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
                                 onClick={() => handleDelete(product.documentId)}
                                 title="Eliminar producto"
-                                className="p-2 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                                className="p-2 text-neutral-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -256,15 +256,15 @@ export default function ProductosPage() {
 
             {/* Paginación */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-1.5 p-4 border-t border-slate-200">
+              <div className="flex items-center justify-center gap-1.5 p-4 border-t border-neutral-200">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
                     className={`w-8 h-8 rounded-md text-sm font-medium transition-colors ${
                       currentPage === page
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:bg-slate-100"
+                        ? "bg-neutral-900 text-white"
+                        : "text-neutral-600 hover:bg-neutral-100"
                     }`}
                   >
                     {page}

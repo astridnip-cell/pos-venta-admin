@@ -17,8 +17,8 @@ import {
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
 const inputClass =
-  "w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10";
-const labelClass = "block text-sm font-medium text-slate-700 mb-1.5";
+  "w-full px-3.5 py-2.5 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10";
+const labelClass = "block text-sm font-medium text-neutral-700 mb-1.5";
 
 /* ---------- Fechas (hora de Colombia, semanas de lunes a domingo) ---------- */
 
@@ -179,22 +179,22 @@ export default function PortadasPage() {
       return { label: "En la tienda ahora", className: "bg-emerald-50 text-emerald-700 ring-emerald-600/20" };
     if (cover.weekStart > currentMonday)
       return { label: "Programada", className: "bg-blue-50 text-blue-700 ring-blue-600/20" };
-    return { label: "Ya pasó", className: "bg-slate-100 text-slate-600 ring-slate-500/20" };
+    return { label: "Ya pasó", className: "bg-neutral-100 text-neutral-600 ring-neutral-500/20" };
   };
 
   return (
     <div>
       <div className="flex items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Portadas</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold text-neutral-900">Portadas</h1>
+          <p className="text-sm text-neutral-500 mt-1">
             Foto principal de la página de inicio. Cambia sola cada lunes según la semana programada.
           </p>
         </div>
         {!showForm && (
           <button
             onClick={openForm}
-            className="flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm hover:bg-slate-800 transition-colors whitespace-nowrap"
+            className="flex items-center gap-2 bg-neutral-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm hover:bg-neutral-800 transition-colors whitespace-nowrap"
           >
             <Plus className="h-4 w-4" />
             Nueva portada
@@ -203,22 +203,22 @@ export default function PortadasPage() {
       </div>
 
       {/* Portada actual */}
-      <div className="mb-6 bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row gap-5 sm:items-center">
-        <div className="w-full sm:w-40 aspect-[4/3] rounded-lg bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center flex-shrink-0">
+      <div className="mb-6 bg-white rounded-xl border border-neutral-200 shadow-sm p-5 flex flex-col sm:flex-row gap-5 sm:items-center">
+        <div className="w-full sm:w-40 aspect-[4/3] rounded-lg bg-neutral-100 border border-neutral-200 overflow-hidden flex items-center justify-center flex-shrink-0">
           {liveCover?.image?.url ? (
             <img src={imageSrc(liveCover.image.url)!} alt={liveCover.title} className="w-full h-full object-cover" />
           ) : (
-            <ImageIcon className="h-6 w-6 text-slate-400" />
+            <ImageIcon className="h-6 w-6 text-neutral-400" />
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
             Esta semana · {weekLabel(currentMonday)}
           </p>
           {liveCover ? (
             <>
-              <p className="text-lg font-semibold text-slate-900 mt-1">{liveCover.title}</p>
-              {liveCover.subtitle && <p className="text-sm text-slate-600">{liveCover.subtitle}</p>}
+              <p className="text-lg font-semibold text-neutral-900 mt-1">{liveCover.title}</p>
+              {liveCover.subtitle && <p className="text-sm text-neutral-600">{liveCover.subtitle}</p>}
               {liveCover.weekStart < currentMonday && (
                 <p className="text-xs text-amber-700 mt-2">
                   No hay portada para esta semana: se sigue mostrando la de la semana {weekLabel(liveCover.weekStart)}.
@@ -226,7 +226,7 @@ export default function PortadasPage() {
               )}
             </>
           ) : (
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-neutral-600 mt-1">
               Todavía no hay portadas. La tienda muestra la foto del primer producto destacado.
             </p>
           )}
@@ -243,14 +243,14 @@ export default function PortadasPage() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="mb-6 bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5"
+          className="mb-6 bg-white rounded-xl border border-neutral-200 shadow-sm p-6 space-y-5"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-slate-900">Nueva portada</h2>
+            <h2 className="text-base font-semibold text-neutral-900">Nueva portada</h2>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors"
+              className="p-2 text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 rounded-md transition-colors"
               aria-label="Cerrar formulario"
             >
               <X className="h-4 w-4" />
@@ -302,13 +302,13 @@ export default function PortadasPage() {
                 className={`${inputClass} sm:w-56`}
               />
               {selectedMonday && (
-                <span className="flex items-center gap-2 text-sm text-slate-600">
-                  <CalendarDays className="h-4 w-4 text-slate-400" />
+                <span className="flex items-center gap-2 text-sm text-neutral-600">
+                  <CalendarDays className="h-4 w-4 text-neutral-400" />
                   Se mostrará del {weekLabel(selectedMonday)}
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-neutral-500 mt-1">
               Puedes elegir cualquier día: la portada se programa para la semana completa (lunes a domingo).
             </p>
           </div>
@@ -316,11 +316,11 @@ export default function PortadasPage() {
           <div>
             <label className={labelClass}>Foto *</label>
             <div className="flex items-center gap-4">
-              <div className="w-32 aspect-[4/3] rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center overflow-hidden flex-shrink-0">
+              <div className="w-32 aspect-[4/3] rounded-lg bg-neutral-50 border border-neutral-200 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {preview ? (
                   <img src={preview} alt="Vista previa" className="w-full h-full object-cover" />
                 ) : (
-                  <ImageIcon className="h-6 w-6 text-slate-400" />
+                  <ImageIcon className="h-6 w-6 text-neutral-400" />
                 )}
               </div>
               <div>
@@ -334,29 +334,29 @@ export default function PortadasPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-white text-slate-700 border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition-colors text-sm font-medium"
+                  className="flex items-center gap-2 px-4 py-2.5 bg-white text-neutral-700 border border-neutral-300 rounded-lg shadow-sm hover:bg-neutral-50 transition-colors text-sm font-medium"
                 >
                   <Upload className="h-4 w-4" />
                   {imageFile ? imageFile.name : "Seleccionar foto"}
                 </button>
-                <p className="text-xs text-slate-500 mt-2">Se ve mejor una foto vertical, de una persona o prenda.</p>
+                <p className="text-xs text-neutral-500 mt-2">Se ve mejor una foto vertical, de una persona o prenda.</p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200">
             <button
               type="button"
               onClick={() => setShowForm(false)}
               disabled={isSaving}
-              className="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+              className="px-4 py-2.5 text-sm font-medium text-neutral-700 bg-white border border-neutral-300 rounded-lg hover:bg-neutral-50 transition-colors disabled:opacity-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg shadow-sm hover:bg-slate-800 transition-colors disabled:opacity-60"
+              className="flex items-center gap-2 px-5 py-2.5 bg-neutral-900 text-white text-sm font-medium rounded-lg shadow-sm hover:bg-neutral-800 transition-colors disabled:opacity-60"
             >
               {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {isSaving ? "Guardando..." : "Programar portada"}
@@ -366,10 +366,10 @@ export default function PortadasPage() {
       )}
 
       {/* Lista de portadas */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="flex items-center justify-center h-48">
-            <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+            <Loader2 className="h-8 w-8 animate-spin text-neutral-400" />
           </div>
         ) : loadError ? (
           <p className="px-6 py-10 text-center text-sm text-red-600">{loadError}</p>
@@ -377,18 +377,18 @@ export default function PortadasPage() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="text-left text-xs font-medium uppercase tracking-wide text-slate-500 bg-slate-50 border-b border-slate-200">
+                <tr className="text-left text-xs font-medium uppercase tracking-wide text-neutral-500 bg-neutral-50 border-b border-neutral-200">
                   <th className="px-6 py-3">Portada</th>
                   <th className="px-6 py-3">Semana</th>
                   <th className="px-6 py-3">Estado</th>
                   <th className="px-6 py-3 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-neutral-100">
                 {covers.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-6 py-10 text-center text-sm text-slate-500">
-                      <ImageIcon className="h-8 w-8 mx-auto mb-2 text-slate-300" />
+                    <td colSpan={4} className="px-6 py-10 text-center text-sm text-neutral-500">
+                      <ImageIcon className="h-8 w-8 mx-auto mb-2 text-neutral-300" />
                       Aún no hay portadas. Usa “Nueva portada” para programar la primera.
                     </td>
                   </tr>
@@ -396,23 +396,23 @@ export default function PortadasPage() {
                   covers.map((cover) => {
                     const status = statusOf(cover);
                     return (
-                      <tr key={cover.documentId} className="hover:bg-slate-50 transition-colors">
+                      <tr key={cover.documentId} className="hover:bg-neutral-50 transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-14 h-10 rounded-md bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center flex-shrink-0">
+                            <div className="w-14 h-10 rounded-md bg-neutral-100 border border-neutral-200 overflow-hidden flex items-center justify-center flex-shrink-0">
                               {cover.image?.url ? (
                                 <img src={imageSrc(cover.image.url)!} alt={cover.title} className="w-full h-full object-cover" />
                               ) : (
-                                <ImageIcon className="h-4 w-4 text-slate-400" />
+                                <ImageIcon className="h-4 w-4 text-neutral-400" />
                               )}
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-medium text-slate-900 truncate">{cover.title}</p>
-                              {cover.subtitle && <p className="text-xs text-slate-500 truncate">{cover.subtitle}</p>}
+                              <p className="text-sm font-medium text-neutral-900 truncate">{cover.title}</p>
+                              {cover.subtitle && <p className="text-xs text-neutral-500 truncate">{cover.subtitle}</p>}
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-sm text-slate-600 whitespace-nowrap">
+                        <td className="px-6 py-4 text-sm text-neutral-600 whitespace-nowrap">
                           {weekLabel(cover.weekStart)}
                         </td>
                         <td className="px-6 py-4">
@@ -426,7 +426,7 @@ export default function PortadasPage() {
                           <button
                             onClick={() => handleDelete(cover)}
                             title="Eliminar portada"
-                            className="p-2 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                            className="p-2 text-neutral-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

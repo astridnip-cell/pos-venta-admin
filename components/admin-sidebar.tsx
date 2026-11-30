@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -27,11 +28,18 @@ export function AdminSidebar() {
   const { logout, user } = useAuth();
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-64 bg-slate-900 border-r border-slate-800 flex flex-col">
+    <aside className="fixed left-0 top-0 h-screen w-64 bg-black border-r border-neutral-800 flex flex-col">
       {/* Logo */}
-      <div className="px-6 py-5 border-b border-slate-800">
-        <h1 className="text-lg font-semibold text-white tracking-tight">Velora Admin</h1>
-        <p className="text-xs text-slate-400 mt-0.5">Panel de administración</p>
+      <div className="px-5 py-5 border-b border-neutral-800 flex items-center gap-3">
+        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+          <Image src="/velora-emblema.png" alt="Logo Velora" width={40} height={40} priority />
+        </span>
+        <div>
+          <h1 className="text-lg font-semibold text-white tracking-wide leading-tight">
+            VELORA <span className="font-normal text-velora-400">Admin</span>
+          </h1>
+          <p className="text-xs text-neutral-400">Panel de administración</p>
+        </div>
       </div>
 
       {/* Navegación */}
@@ -46,8 +54,8 @@ export function AdminSidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-400 hover:bg-slate-800/60 hover:text-white"
+                  ? "bg-velora-600 text-white"
+                  : "text-neutral-400 hover:bg-neutral-900 hover:text-white"
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -58,9 +66,9 @@ export function AdminSidebar() {
       </nav>
 
       {/* Usuario y logout */}
-      <div className="p-3 border-t border-slate-800">
+      <div className="p-3 border-t border-neutral-800">
         <div className="flex items-center gap-3 px-3 py-2 mb-1">
-          <div className="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-velora-600 flex items-center justify-center">
             <span className="text-xs font-semibold text-white">
               {user?.username?.charAt(0).toUpperCase() || "A"}
             </span>
@@ -69,12 +77,12 @@ export function AdminSidebar() {
             <p className="text-sm font-medium text-white truncate">
               {user?.username || "Admin"}
             </p>
-            <p className="text-xs text-slate-400 truncate">{user?.email || ""}</p>
+            <p className="text-xs text-neutral-400 truncate">{user?.email || ""}</p>
           </div>
         </div>
         <button
           onClick={logout}
-          className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-white transition-colors"
+          className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-sm font-medium text-neutral-400 hover:bg-neutral-900 hover:text-white transition-colors"
         >
           <LogOut className="h-4 w-4" />
           Cerrar sesión

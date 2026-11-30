@@ -31,33 +31,51 @@ import {
   Loader2,
 } from "lucide-react";
 
-const NEON_COLORS = {
-  cyan: "#00f5ff",
-  magenta: "#ff00ff",
-  orange: "#ff8c00",
-  green: "#00ff88",
-  yellow: "#ffd700",
-  red: "#ff4757",
-  purple: "#a855f7",
-  blue: "#3b82f6",
+// Paleta de marca Velora: magenta, rosa, negro y gris
+const COLORS = {
+  magenta: "#be036c",
+  pink: "#e0479a",
+  black: "#171717",
+  gray: "#737373",
+  blush: "#f6b5d3",
+  wine: "#7a0846",
+  silver: "#a3a3a3",
 };
 
-const PIE_COLORS = [
-  NEON_COLORS.cyan,
-  NEON_COLORS.magenta,
-  NEON_COLORS.orange,
-  NEON_COLORS.green,
-  NEON_COLORS.purple,
-  NEON_COLORS.blue,
+const CHART_COLORS = [
+  COLORS.magenta,
+  COLORS.black,
+  COLORS.pink,
+  COLORS.gray,
+  COLORS.wine,
+  COLORS.blush,
+  COLORS.silver,
 ];
+const GRID = "#e5e5e5"; // neutral-200
+const AXIS = "#737373"; // neutral-500
 
 const tooltipStyle = {
-  backgroundColor: "#1a1a2e",
-  border: "1px solid #333",
+  backgroundColor: "#ffffff",
+  border: "1px solid #e5e5e5",
   borderRadius: "8px",
-  color: "#fff",
+  color: "#171717",
   fontSize: "12px",
+  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
 };
+
+const STATUS_LABELS: Record<string, string> = {
+  pending: "Pendiente",
+  paid: "Pagado",
+  shipped: "Enviado",
+  delivered: "Entregado",
+  cancelled: "Cancelado",
+};
+
+const money = (value: number) => `$${Math.round(value).toLocaleString("es-CO")}`;
+
+const card = "bg-white rounded-xl border border-neutral-200 shadow-sm p-6";
+const cardTitle = "text-base font-semibold text-neutral-900 mb-4";
+const emptyText = "text-neutral-500 text-center py-8 text-sm";
 
 export default function ReportesPage() {
   const { token } = useAuth();
@@ -90,7 +108,7 @@ export default function ReportesPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-neutral-400" />
       </div>
     );
   }
@@ -160,19 +178,19 @@ export default function ReportesPage() {
     ([name, value]) => ({ name, value })
   );
 
-  // Estado de pedidos
+  // Estado de pedidos (con el nombre en español)
   const ordersByStatus = orders.reduce((acc: any, order: any) => {
     const status = order.statusOrder || "pending";
     acc[status] = (acc[status] || 0) + 1;
     return acc;
   }, {});
 
-  const statusData = Object.entries(ordersByStatus).map(([name, value]) => ({
-    name,
+  const statusData = Object.entries(ordersByStatus).map(([status, value]) => ({
+    name: STATUS_LABELS[status] || status,
     value,
   }));
 
-  // Datos para gauge (porcentajes simulados basados en datos reales)
+  // Indicadores de rendimiento basados en datos reales
   const deliveredOrders = ordersByStatus["delivered"] || 0;
   const deliveryRate = totalOrders > 0 ? Math.round((deliveredOrders / totalOrders) * 100) : 0;
 
@@ -183,9 +201,9 @@ export default function ReportesPage() {
   const stockHealthRate = totalProducts > 0 ? Math.round(((totalProducts - lowStockProducts) / totalProducts) * 100) : 100;
 
   const gaugeData = [
-    { name: "Entregados", value: deliveryRate, fill: NEON_COLORS.cyan },
-    { name: "Pagados", value: paymentRate, fill: NEON_COLORS.green },
-    { name: "Stock OK", value: stockHealthRate, fill: NEON_COLORS.magenta },
+    { name: "Entregados", value: deliveryRate, fill: COLORS.magenta },
+    { name: "Pagados", value: paymentRate, fill: COLORS.black },
+    { name: "Stock OK", value: stockHealthRate, fill: COLORS.pink },
   ];
 
   // Top productos por ingresos (solo pedidos pagados)
@@ -204,109 +222,102 @@ export default function ReportesPage() {
 
   const statCards = [
     {
-      label: "Ingresos Totales",
-      value: `$${totalRevenue.toLocaleString("es-CO")}`,
+      label: "Ingresos totales",
+      value: money(totalRevenue),
       ...revenueChange,
       icon: DollarSign,
-      color: NEON_COLORS.cyan,
+      iconClass: "bg-emerald-50 text-emerald-600",
     },
     {
       label: "Pedidos",
       value: totalOrders.toString(),
       ...ordersChange,
       icon: Package,
-      color: NEON_COLORS.magenta,
+      iconClass: "bg-neutral-100 text-neutral-900",
     },
     {
       label: "Productos",
       value: totalProducts.toString(),
       ...productsChange,
       icon: TrendingUp,
-      color: NEON_COLORS.green,
+      iconClass: "bg-velora-50 text-velora-600",
     },
     {
-      label: "Promedio por Pedido",
-      value: `$${Math.round(avgOrderValue).toLocaleString("es-CO")}`,
+      label: "Promedio por pedido",
+      value: money(avgOrderValue),
       ...avgChange,
       icon: Users,
-      color: NEON_COLORS.orange,
+      iconClass: "bg-amber-50 text-amber-600",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white p-6">
-      {/* Header */}
+    <div>
+      {/* Encabezado */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white">Reportes</h1>
-        <p className="text-gray-400 mt-1">
+        <h1 className="text-2xl font-semibold text-neutral-900">Reportes</h1>
+        <p className="text-sm text-neutral-500 mt-1">
           Análisis y métricas de tu tienda · los porcentajes comparan este mes con el mes anterior
         </p>
       </div>
 
       {/* Métricas principales */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {statCards.map((stat) => {
           const Icon = stat.icon;
           return (
-            <div
-              key={stat.label}
-              className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5 hover:border-[#2a2a3e] transition-all"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: `${stat.color}20` }}
-                >
-                  <Icon className="h-5 w-5" style={{ color: stat.color }} />
+            <div key={stat.label} className={card}>
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-sm text-neutral-500">{stat.label}</p>
+                  <p className="text-2xl font-semibold text-neutral-900 mt-1">{stat.value}</p>
                 </div>
-                <div
-                  className={`flex items-center gap-1 text-xs font-medium ${
-                    stat.isPositive ? "text-green-400" : "text-red-400"
-                  }`}
-                >
-                  {stat.isPositive ? (
-                    <ArrowUpRight className="h-3 w-3" />
-                  ) : (
-                    <ArrowDownRight className="h-3 w-3" />
-                  )}
-                  {stat.change}
+                <div className={`w-11 h-11 rounded-lg flex items-center justify-center ${stat.iconClass}`}>
+                  <Icon className="h-5 w-5" />
                 </div>
               </div>
-              <p className="text-gray-400 text-xs mb-1">{stat.label}</p>
-              <p className="text-2xl font-bold text-white">{stat.value}</p>
+              <div
+                className={`mt-3 inline-flex items-center gap-1 text-xs font-medium ${
+                  stat.isPositive ? "text-emerald-600" : "text-rose-600"
+                }`}
+              >
+                {stat.isPositive ? (
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                ) : (
+                  <ArrowDownRight className="h-3.5 w-3.5" />
+                )}
+                {stat.change}
+                <span className="font-normal text-neutral-400">vs. mes anterior</span>
+              </div>
             </div>
           );
         })}
       </div>
 
       {/* Gráficos principales */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         {/* Ventas por mes */}
-        <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4">
-            Ventas por Mes
-          </h3>
+        <div className={card}>
+          <h3 className={cardTitle}>Ventas por mes</h3>
           {salesData.length === 0 ? (
-            <p className="text-gray-500 text-center py-8 text-sm">
-              No hay datos de ventas
-            </p>
+            <p className={emptyText}>No hay datos de ventas</p>
           ) : (
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={240}>
               <AreaChart data={salesData}>
                 <defs>
                   <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor={NEON_COLORS.cyan} stopOpacity={0.3} />
-                    <stop offset="95%" stopColor={NEON_COLORS.cyan} stopOpacity={0} />
+                    <stop offset="5%" stopColor={COLORS.magenta} stopOpacity={0.25} />
+                    <stop offset="95%" stopColor={COLORS.magenta} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e1e2e" />
-                <XAxis dataKey="month" stroke="#666" fontSize={11} />
-                <YAxis stroke="#666" fontSize={11} />
-                <Tooltip contentStyle={tooltipStyle} />
+                <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+                <XAxis dataKey="month" stroke={AXIS} fontSize={11} tickLine={false} />
+                <YAxis stroke={AXIS} fontSize={11} tickLine={false} tickFormatter={(v) => money(v)} width={80} />
+                <Tooltip contentStyle={tooltipStyle} formatter={(v) => [money(Number(v)), "Ventas"]} />
                 <Area
                   type="monotone"
                   dataKey="total"
-                  stroke={NEON_COLORS.cyan}
+                  stroke={COLORS.magenta}
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#colorTotal)"
@@ -317,16 +328,12 @@ export default function ReportesPage() {
         </div>
 
         {/* Productos por categoría */}
-        <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4">
-            Productos por Categoría
-          </h3>
+        <div className={card}>
+          <h3 className={cardTitle}>Productos por categoría</h3>
           {categoryData.length === 0 ? (
-            <p className="text-gray-500 text-center py-8 text-sm">
-              No hay datos de categorías
-            </p>
+            <p className={emptyText}>No hay datos de categorías</p>
           ) : (
-            <ResponsiveContainer width="100%" height={220}>
+            <ResponsiveContainer width="100%" height={210}>
               <PieChart>
                 <Pie
                   data={categoryData}
@@ -336,12 +343,10 @@ export default function ReportesPage() {
                   outerRadius={80}
                   paddingAngle={3}
                   dataKey="value"
+                  stroke="#ffffff"
                 >
                   {categoryData.map((_, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={PIE_COLORS[index % PIE_COLORS.length]}
-                    />
+                    <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                   ))}
                 </Pie>
                 <Tooltip contentStyle={tooltipStyle} />
@@ -353,9 +358,11 @@ export default function ReportesPage() {
               <div key={cat.name} className="flex items-center gap-1.5">
                 <div
                   className="w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: PIE_COLORS[index % PIE_COLORS.length] }}
+                  style={{ backgroundColor: CHART_COLORS[index % CHART_COLORS.length] }}
                 />
-                <span className="text-xs text-gray-400">{cat.name}</span>
+                <span className="text-xs text-neutral-600">
+                  {cat.name} ({String(cat.value)})
+                </span>
               </div>
             ))}
           </div>
@@ -363,13 +370,11 @@ export default function ReportesPage() {
       </div>
 
       {/* Segunda fila de gráficos */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-        {/* Gauges */}
-        <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4">
-            Rendimiento
-          </h3>
-          <ResponsiveContainer width="100%" height={180}>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        {/* Rendimiento */}
+        <div className={card}>
+          <h3 className={cardTitle}>Rendimiento</h3>
+          <ResponsiveContainer width="100%" height={170}>
             <RadialBarChart
               cx="50%"
               cy="50%"
@@ -379,11 +384,7 @@ export default function ReportesPage() {
               startAngle={180}
               endAngle={0}
             >
-              <RadialBar
-                dataKey="value"
-                cornerRadius={10}
-                background={{ fill: "#1e1e2e" }}
-              />
+              <RadialBar dataKey="value" cornerRadius={10} background={{ fill: "#f5f5f5" }} />
               <Tooltip contentStyle={tooltipStyle} />
             </RadialBarChart>
           </ResponsiveContainer>
@@ -391,42 +392,30 @@ export default function ReportesPage() {
             {gaugeData.map((g) => (
               <div key={g.name} className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ backgroundColor: g.fill }}
-                  />
-                  <span className="text-xs text-gray-400">{g.name}</span>
+                  <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: g.fill }} />
+                  <span className="text-sm text-neutral-600">{g.name}</span>
                 </div>
-                <span className="text-xs font-medium text-white">
-                  {g.value}%
-                </span>
+                <span className="text-sm font-medium text-neutral-900">{g.value}%</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Estado de pedidos */}
-        <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4">
-            Estado de Pedidos
-          </h3>
+        <div className={card}>
+          <h3 className={cardTitle}>Estado de pedidos</h3>
           {statusData.length === 0 ? (
-            <p className="text-gray-500 text-center py-8 text-sm">
-              No hay datos de pedidos
-            </p>
+            <p className={emptyText}>No hay datos de pedidos</p>
           ) : (
-            <ResponsiveContainer width="100%" height={200}>
+            <ResponsiveContainer width="100%" height={220}>
               <BarChart data={statusData} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e1e2e" />
-                <XAxis type="number" stroke="#666" fontSize={11} />
-                <YAxis dataKey="name" type="category" stroke="#666" fontSize={11} width={80} />
-                <Tooltip contentStyle={tooltipStyle} />
+                <CartesianGrid strokeDasharray="3 3" stroke={GRID} horizontal={false} />
+                <XAxis type="number" stroke={AXIS} fontSize={11} tickLine={false} allowDecimals={false} />
+                <YAxis dataKey="name" type="category" stroke={AXIS} fontSize={11} width={80} tickLine={false} />
+                <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#fafafa" }} formatter={(v) => [Number(v), "Pedidos"]} />
                 <Bar dataKey="value" radius={[0, 4, 4, 0]}>
                   {statusData.map((_, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={PIE_COLORS[index % PIE_COLORS.length]}
-                    />
+                    <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                   ))}
                 </Bar>
               </BarChart>
@@ -435,44 +424,30 @@ export default function ReportesPage() {
         </div>
 
         {/* Top productos */}
-        <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4">
-            Top Productos por Ingresos
-          </h3>
+        <div className={card}>
+          <h3 className={cardTitle}>Top productos por ingresos</h3>
           {topProducts.length === 0 ? (
-            <p className="text-gray-500 text-center py-8 text-sm">
-              No hay datos de productos
-            </p>
+            <p className={emptyText}>No hay datos de productos</p>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {topProducts.map((product, index) => (
                 <div key={product.name} className="flex items-center gap-3">
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold"
-                    style={{
-                      backgroundColor: `${PIE_COLORS[index % PIE_COLORS.length]}20`,
-                      color: PIE_COLORS[index % PIE_COLORS.length],
-                    }}
-                  >
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-semibold bg-neutral-100 text-neutral-700">
                     {index + 1}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-white truncate">
-                      {product.name}
-                    </p>
-                    <div className="w-full bg-[#1e1e2e] rounded-full h-1.5 mt-1">
+                    <p className="text-sm font-medium text-neutral-900 truncate">{product.name}</p>
+                    <div className="w-full bg-neutral-100 rounded-full h-1.5 mt-1.5">
                       <div
                         className="h-1.5 rounded-full"
                         style={{
                           width: `${(product.revenue / topProducts[0].revenue) * 100}%`,
-                          backgroundColor: PIE_COLORS[index % PIE_COLORS.length],
+                          backgroundColor: COLORS.magenta,
                         }}
                       />
                     </div>
                   </div>
-                  <span className="text-xs font-medium text-gray-300">
-                    ${product.revenue.toLocaleString("es-CO")}
-                  </span>
+                  <span className="text-sm font-medium text-neutral-700">{money(product.revenue)}</span>
                 </div>
               ))}
             </div>
@@ -481,28 +456,24 @@ export default function ReportesPage() {
       </div>
 
       {/* Tendencia de ventas */}
-      <div className="bg-[#12121a] border border-[#1e1e2e] rounded-xl p-5">
-        <h3 className="text-sm font-semibold text-white mb-4">
-          Tendencia de Ventas
-        </h3>
+      <div className={card}>
+        <h3 className={cardTitle}>Tendencia de ventas</h3>
         {salesData.length === 0 ? (
-          <p className="text-gray-500 text-center py-8 text-sm">
-            No hay datos de ventas
-          </p>
+          <p className={emptyText}>No hay datos de ventas</p>
         ) : (
-          <ResponsiveContainer width="100%" height={200}>
+          <ResponsiveContainer width="100%" height={220}>
             <LineChart data={salesData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e1e2e" />
-              <XAxis dataKey="month" stroke="#666" fontSize={11} />
-              <YAxis stroke="#666" fontSize={11} />
-              <Tooltip contentStyle={tooltipStyle} />
+              <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />
+              <XAxis dataKey="month" stroke={AXIS} fontSize={11} tickLine={false} />
+              <YAxis stroke={AXIS} fontSize={11} tickLine={false} tickFormatter={(v) => money(v)} width={80} />
+              <Tooltip contentStyle={tooltipStyle} formatter={(v) => [money(Number(v)), "Ventas"]} />
               <Line
                 type="monotone"
                 dataKey="total"
-                stroke={NEON_COLORS.magenta}
+                stroke={COLORS.black}
                 strokeWidth={2}
-                dot={{ fill: NEON_COLORS.magenta, strokeWidth: 0, r: 4 }}
-                activeDot={{ r: 6, fill: NEON_COLORS.magenta }}
+                dot={{ fill: COLORS.black, strokeWidth: 0, r: 4 }}
+                activeDot={{ r: 6, fill: COLORS.black }}
               />
             </LineChart>
           </ResponsiveContainer>

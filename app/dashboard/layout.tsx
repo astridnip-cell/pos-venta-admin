@@ -3,7 +3,7 @@
 import { AdminSidebar } from "@/components/admin-sidebar";
 import { useAuth } from "@/context/AuthContext";
 import { useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
 export default function DashboardLayout({
@@ -13,9 +13,6 @@ export default function DashboardLayout({
 }) {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
-  // Reportes conserva su diseño oscuro original; el resto del panel usa el tema claro
-  const isReports = pathname?.startsWith("/dashboard/reportes");
 
   // Sin sesión de Administrador: volver al login (en un efecto, no durante el render)
   useEffect(() => {
@@ -34,11 +31,7 @@ export default function DashboardLayout({
   if (!isAuthenticated) return null;
 
   return (
-    <div
-      className={
-        isReports ? "min-h-screen bg-[#0a0a0a] text-white" : "min-h-screen bg-slate-50 text-slate-900"
-      }
-    >
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
       <AdminSidebar />
       <main className="ml-64 p-8">{children}</main>
     </div>

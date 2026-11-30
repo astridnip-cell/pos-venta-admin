@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock, Mail, AlertCircle } from "lucide-react";
@@ -38,7 +39,17 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-gray-50">
       <div className="w-full max-w-md p-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Velora Admin</h1>
+          <Image
+            src="/velora-emblema.png"
+            alt="Logo Velora"
+            width={72}
+            height={72}
+            priority
+            className="mx-auto mb-4 rounded-2xl border border-neutral-200 bg-white"
+          />
+          <h1 className="text-3xl font-bold text-gray-900">
+            VELORA <span className="font-normal text-velora-600">Admin</span>
+          </h1>
           <p className="text-gray-500 mt-2">Panel de administración</p>
         </div>
 

@@ -82,7 +82,7 @@ export default function DashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-neutral-400" />
       </div>
     );
   }
@@ -92,13 +92,13 @@ export default function DashboardPage() {
       label: "Total productos",
       value: stats.totalProducts,
       icon: Package,
-      iconClass: "bg-indigo-50 text-indigo-600",
+      iconClass: "bg-velora-50 text-velora-600",
     },
     {
       label: "Pedidos",
       value: stats.totalOrders,
       icon: ShoppingCart,
-      iconClass: "bg-blue-50 text-blue-600",
+      iconClass: "bg-neutral-100 text-neutral-900",
     },
     {
       label: "Ingresos (pagados)",
@@ -117,8 +117,8 @@ export default function DashboardPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-slate-900">Dashboard</h1>
-        <p className="text-sm text-slate-500 mt-1">Resumen general de tu tienda</p>
+        <h1 className="text-2xl font-semibold text-neutral-900">Dashboard</h1>
+        <p className="text-sm text-neutral-500 mt-1">Resumen general de tu tienda</p>
       </div>
 
       {/* Tarjetas de métricas */}
@@ -128,12 +128,12 @@ export default function DashboardPage() {
           return (
             <div
               key={stat.label}
-              className="bg-white rounded-xl border border-slate-200 shadow-sm p-6"
+              className="bg-white rounded-xl border border-neutral-200 shadow-sm p-6"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">{stat.label}</p>
-                  <p className="text-2xl font-semibold text-slate-900 mt-1">{stat.value}</p>
+                  <p className="text-sm text-neutral-500">{stat.label}</p>
+                  <p className="text-2xl font-semibold text-neutral-900 mt-1">{stat.value}</p>
                 </div>
                 <div
                   className={`w-11 h-11 rounded-lg flex items-center justify-center ${stat.iconClass}`}
@@ -147,24 +147,24 @@ export default function DashboardPage() {
       </div>
 
       {/* Pedidos recientes */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-base font-semibold text-slate-900">Pedidos recientes</h2>
+      <div className="bg-white rounded-xl border border-neutral-200 shadow-sm">
+        <div className="px-6 py-4 border-b border-neutral-200">
+          <h2 className="text-base font-semibold text-neutral-900">Pedidos recientes</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="text-left text-xs font-medium uppercase tracking-wide text-slate-500 bg-slate-50 border-b border-slate-200">
+              <tr className="text-left text-xs font-medium uppercase tracking-wide text-neutral-500 bg-neutral-50 border-b border-neutral-200">
                 <th className="px-6 py-3">Pedido</th>
                 <th className="px-6 py-3">Cliente</th>
                 <th className="px-6 py-3">Estado</th>
                 <th className="px-6 py-3 text-right">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-neutral-100">
               {recentOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={4} className="px-6 py-8 text-center text-sm text-neutral-500">
                     No hay pedidos aún
                   </td>
                 </tr>
@@ -173,15 +173,15 @@ export default function DashboardPage() {
                   const attrs = order.attributes || order;
                   const status = statusStyles[attrs.statusOrder] || {
                     label: attrs.statusOrder || "Pendiente",
-                    className: "bg-slate-100 text-slate-700 ring-slate-500/20",
+                    className: "bg-neutral-100 text-neutral-700 ring-neutral-500/20",
                   };
 
                   return (
-                    <tr key={order.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 text-sm font-medium text-slate-900">
+                    <tr key={order.id} className="hover:bg-neutral-50 transition-colors">
+                      <td className="px-6 py-4 text-sm font-medium text-neutral-900">
                         #{attrs.orderNumber || order.id}
                       </td>
-                      <td className="px-6 py-4 text-sm text-slate-600">
+                      <td className="px-6 py-4 text-sm text-neutral-600">
                         {attrs.customerName || "N/A"}
                       </td>
                       <td className="px-6 py-4">
@@ -191,7 +191,7 @@ export default function DashboardPage() {
                           {status.label}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm font-medium text-slate-900 text-right">
+                      <td className="px-6 py-4 text-sm font-medium text-neutral-900 text-right">
                         ${(attrs.total || 0).toLocaleString("es-CO")}
                       </td>
                     </tr>
