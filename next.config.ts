@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         hostname: "localhost",
         port: "1337",
       },
+      // Fotos de productos guardadas en Cloudinary (backend publicado en internet)
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
     ],
   },
 };

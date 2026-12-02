@@ -202,7 +202,7 @@ export default function ProductosPage() {
                                     src={
                                       imageUrl.startsWith("http")
                                         ? imageUrl
-                                        : `http://localhost:1337${imageUrl}`
+                                        : `${process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337"}${imageUrl}`
                                     }
                                     alt={attrs.name}
                                     className="w-full h-full object-cover"
